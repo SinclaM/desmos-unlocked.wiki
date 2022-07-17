@@ -22,7 +22,7 @@ Various dotfiles and configuration files for TypeScript and Node are located at 
 ## Module overrides
 Desmos Unlocked delivers the same features to all users, no matter the browser. One major feature is the extension of the MathQuill source code used by the graphing calculator. By default, Desmos uses an extremely limited version of the MathQuill formula editor, which supports symbols like `θ` (theta) and `γ` (gamma), but not `∇` (nabla) or `ℏ` (hbar). In order to provide these symbols, Desmos Unlocked overrides the `mathquill_src` RequireJS module definition before the calculator is initialized, if the user has enabled the extended symbols feature. This override must happen before the module code is executed, and, to further complicate things, must be compatible with [DesModder](https://github.com/DesModder/DesModder), another popular browser extension for Desmos, which does its own preload modifications. 
 
-Before exploring how Desmos Unlocked overrides modules, it's important to understand how modules work in the graphing calculator. Desmos uses [RequireJS](https://requirejs.org/) to manage modules, which are JavaScript files that can be loaded from another file. A programmer can `define` a chunk of code they would like to export and later `require` it to load it and its dependencies. The HTML source of www.desmos.com/calculator contains the script:
+Before exploring how Desmos Unlocked overrides modules, it's important to understand how modules work in the graphing calculator. Desmos uses [RequireJS](https://requirejs.org/) to manage modules, which are JavaScript files that can be loaded from another file. A developer can `define` a chunk of code they would like to export and later `require` it to load it and its dependencies. The HTML source of www.desmos.com/calculator contains the script:
 ```html
 <script src="/assets/build/calculator_desktop-[hash].js"></script>
 ```
@@ -77,4 +77,16 @@ The actions above are all done synchronously with the web request. The web reque
 
 ### <img src="https://user-images.githubusercontent.com/82351204/179411966-8bb4977e-3bbc-406e-8a0f-bbf1062d0893.png" align="left" width="30" /> <img src="https://user-images.githubusercontent.com/82351204/179412154-26729caa-8491-47b1-bbd0-a28a80af71fa.png" align="left" width="30" /> Manifest v3 behavior
 
+In some ways the manifest v3 behavior is simpler, but it is also more susceptible to compatibility issues if major changes are made to DesModder's initialization behavior. Under manifest v3, Desmos Unlocked uses the `declarativeNetRequest` API along with the non-blocking variant of the `webRequest` API to handle net requests. `public/net_request_rules.json` contains the rules for handling requests to `calculator_desktop`. It tries to redirect all requests to `https://www.desmos.com/assets/build/calculator_desktop-[hash].js` and `https://www.desmos.com/assets/build/calculator_desktop-[hash].js?` to `empty.js`, which is an empty JavaScript file. This allows the extension to effectively block these requests without triggering DesModder's script load failure handler. The background script listens for any redirects from these URLs and, when one has been detected, does the following:
+
+1. Notifies the preload content script of the redirect.
+2. Upon receiving the message, the content script injects a script into the page which
+    * creates the module overrides,
+    * injects the `calculator_desktop-[hash].js` script to define all the modules, except it appends `??` to the URL so that it is no longer blocked by the net request rules, and finally
+    * runs the `require` script to initialize the calculator.
+
+Note that the script does not need to check if DesModder is enabled. If DesModder is not enabled, the redirect will be detected from `https://www.desmos.com/assets/build/calculator_desktop-[hash].js`, and after that script is effectively blocked by the redirection, the overrides and initialization can proceed. If, however, DesModder is enabled, then the script will never detect a redirect from `https://www.desmos.com/assets/build/calculator_desktop-[hash].js`, since DesModder will block the request before it can be redirected. Instead, it will detect a redirect coming from `https://www.desmos.com/assets/build/calculator_desktop-[hash].js?`, and similarly after that script is effectively blocked by the redirection, the overrides and initialization can proceed. So no special logic is needed to check for DesModder. Also note that, due to the removal of `webRequestBlocking`, the `onRedirect` event listener happens asynchronously; the request does not wait for the listener to finish before proceeding.
+
+
 # ✔️ Post-load
+The rest of this page is under construction 🔨👷. Please come back later!
