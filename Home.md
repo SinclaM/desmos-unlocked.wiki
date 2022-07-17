@@ -7,3 +7,4 @@ Welcome to the Desmos Unlocked wiki! Here you'll find a broad overview of the fu
 * Initialization process
 
 * UI interaction
+
