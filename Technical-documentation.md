@@ -19,9 +19,41 @@ The `src/` directory contains all of the project's TypeScript source. The extens
 Various dotfiles and configuration files for TypeScript and Node are located at the top level of the project.
 
 # ⏳️ Preload
-In order to work on all major browsers, Desmos Unlocked's preload behavior differs between browsers supporting manifest v2 and those supporting manifest v3.
+In order to work on all major browsers, Desmos Unlocked's preload behavior differs between browsers supporting manifest v2 (Firefox and Opera) and those supporting manifest v3 (Chrome and Edge), due to the changes made to the `webRequest` API. See [this migration guide](https://developer.chrome.com/docs/extensions/mv3/intro/mv3-migration/) for more differences between manifest v2 and manifest v3.
 
-The rest of this page under construction 🔨👷. Please come back later!
+Desmos Unlocked delivers the same features to all users, no matter the browser. One major feature is the extension of the MathQuill source code used by the graphing calculator. By default, Desmos uses an extremely limited version of the MathQuill formula editor, which supports symbols like `θ` (theta) and `γ` (gamma), but not `∇` (nabla) or `ℏ` (hbar). In order to provide these symbols, Desmos Unlocked will override the `mathquill_src` RequireJS module definition before the calculator is initialized, if the user has enabled the extended symbols feature. This override must happen before the module code is executed, and, to further complicate things, must be compatible with [DesModder](https://github.com/DesModder/DesModder), another popular browser extension for Desmos, which does its own preload module overrides. 
+
+Before exploring how Desmos Unlocked overrides modules, it's important to understand how modules work in the graphing calculator. Desmos uses [RequireJS](https://requirejs.org/) to manage modules, which are JavaScript files that can be loaded from another file. A programmer can `define` a chunk of code they would like to export and later `require` it to load it and its dependencies. The HTML source of www.desmos.com/calculator contains the script:
+```html
+<script src="/assets/build/calculator_desktop-[hash].js"></script>
+```
+which is an essential step of loading the calculator. `/assets/build/calculator_desktop-[hash].js` is filled with lines like:
+```js
+define('keys',['require','browser'],function(require){ /* ... */ });
+```
+which, in this case, defines a module `keys`, with dependencies `require` and `browser`, which will run the given function when loaded.
+Later in the HTML, the page contains the script:
+```html
+<script>
+    require(['toplevel/calculator_desktop', 'testbridge', 'jquery'], function (calcPromise, TestBridge, $) {
+      calcPromise.then(function(calc) {
+        $('.dcg-loading-div-container').hide();
+        window.Calc = calc;
+        TestBridge.ready();
+      });
+    });
+  </script>
+```
+which loads and executes the modules defined in `calculator_desktop-[hash].js` and, once loaded, removes the loading screen and initializes the calculator.
+
+Desmos Unlocked is able to override module definitions through the `ALMOND_OVERRIDES` object. At the top of `calculator_desktop-[hash].js`, the lines:
+```js
+/* ... */ "undefined"!=typeof ALMOND_OVERRIDES&&ALMOND_OVERRIDES&&(define=ALMOND_OVERRIDES.define||define,require=ALMOND_OVERRIDES.require||require,requirejs=ALMOND_OVERRIDES.requirejs||requirejs);
+define("core/vendor/almond", function(){});
+```
+show that `define` can be overridden if `ALMOND_OVERRIDES.define` exists prior to the execution of `calculator_desktop-[hash].js`. The key then is to delay the execution of `calculator_desktop-[hash].js` until the extension can create `ALMOND_OVERRIDES.define`, which will behave exactly the same as the regular `define`, except if the module being defined is `mathquill_src`, in which case the definition will be replaced by the extended MathQuill source.
+
+The rest of this page is under construction 🔨👷. Please come back later!
 
 ## Manifest v2 behavior (Firefox, Opera)
 
