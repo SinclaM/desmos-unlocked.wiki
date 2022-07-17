@@ -21,6 +21,8 @@ Various dotfiles and configuration files for TypeScript and Node are located at 
 # Preload
 In order to work on all major browsers, Desmos Unlocked's preload behavior differs between browsers supporting manifest v2 and those supporting manifest v3.
 
+The rest of this page is being built 🔨👷. Please come back later!
+
 ## Manifest v2 behavior (Firefox, Opera)
 
 ## Manifest v3 behavior (Chrome, Edge)
