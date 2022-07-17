@@ -64,7 +64,7 @@ Desmos Unlocked must be aware of this process in order to function alongside Des
 ## Cross-browser compatibility
 One of the largest differences in web extension behaviors across browsers comes from the version of the manifest supported. In order to work on all major browsers, Desmos Unlocked's preload behavior differs between browsers supporting manifest v2 (Firefox and Opera) and those supporting manifest v3 (Chrome and Edge), due to the changes made to the `webRequest` API. See [this migration guide](https://developer.chrome.com/docs/extensions/mv3/intro/mv3-migration/) for more differences between manifest v2 and manifest v3.
 
-### Manifest v2 behavior (Firefox, Opera)
+### <img src="https://user-images.githubusercontent.com/82351204/179411411-230b8dd2-ebe0-4a5c-91e0-6f603cd0da86.png" align="left" width="30" /> <img src="https://user-images.githubusercontent.com/82351204/179411569-2aaedd09-7f0b-47a0-a6b9-2fd7eb767bdc.png" align="left" width="30" /> Manifest v2 behavior
 Manifest v2 supports the `webRequestBlocking` permission, which allows for a simple way to run preload modifications before a request for `calculator_desktop-[hash].js` is allowed to go through. The background script, compiled from `src/background/${browser}/background.ts`, listens for the `onBeforeRequest` event for the URLs `https://www.desmos.com/assets/build/calculator_desktop-[hash].js` and `https://www.desmos.com/assets/build/calculator_desktop-[hash].js?`. When the event is detected, the following actions are taken:
 
 * If the URL is `https://www.desmos.com/assets/build/calculator_desktop-[hash].js`, the script first asks the preload content script if DesModder is enabled. The content script tries to `fetch` the URL `https://www.desmos.com/assets/build/calculator_desktop-this_does_not_exist.js`. If the request is blocked outright, then DesModder's net request rules are enabled and so DesModder is enabled.
@@ -75,6 +75,6 @@ If the request succeeds, but returns 404 not found, then DesModder is not enable
 
 The actions above are all done synchronously with the web request. The web request cannot proceed until the actions have finished. This method is not possible with manifest v3, due to the removal of the `webRequestBlocking` permission.
 
-### Manifest v3 behavior (Chrome, Edge)
+### <img src="https://user-images.githubusercontent.com/82351204/179411966-8bb4977e-3bbc-406e-8a0f-bbf1062d0893.png" align="left" width="30" /> <img src="https://user-images.githubusercontent.com/82351204/179412154-26729caa-8491-47b1-bbd0-a28a80af71fa.png" align="left" width="30" /> Manifest v3 behavior
 
 # ✔️ Post-load
