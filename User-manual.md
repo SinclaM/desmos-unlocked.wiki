@@ -69,6 +69,10 @@ rightharpoondown bigcap bold uArr notsupset succ vdots sub triangleleft
 
 </details>
 
+Many of these shortcuts may have unexpected behavior, more so even than the advanced shortcuts. Experiment with them to see their behavior in the graphing calculator.
+
+⚠️ Expressions in graphs made using extended shortcuts will not render for people without Desmos Unlocked installed. The graphs will still run normally for them, but they will see empty expressions in the expressions window. This only applies to extended shortcuts. Consider avoiding extended shortcuts if you intend to share your graph with people who might want to view edit the expressions but are not using the extension (or who do have the extension but have the extended shortcuts feature disabled).
+
 # Other options
 
 ## Breakout characters
