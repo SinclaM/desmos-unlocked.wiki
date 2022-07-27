@@ -16,6 +16,23 @@ Shortcut substitution is done through the [MathQuill](https://github.com/desmosi
     <img src="https://user-images.githubusercontent.com/82351204/181140961-ea0c3008-8710-40ba-ba36-6fce2094a1db.gif" />
 </p>
 
+⚠️ There is a risk associated with using non-default shortcuts in the graphing calculator. Even though the shortcuts may work fine now, Desmos may at any time change the behavior of a symbol like `γ` in such a way that breaks preexisting graphs, although this is unlikely.
+
+Here's a look at the Desmos team's stance on the matter (taken from [this thread](https://www.reddit.com/r/desmos/comments/n5pyqa/comment/gx5cefm/?context=3)): 
+> One reason we sometimes seem to be a bit conservative in what we support is that, once we start to allow some piece of syntax or usage, we're basically committed to supporting it for the rest of time.
+
+> For example, here are three hypothetical situations that could possibly occur between now and the rest of time (I just made these up off the top of my head—the details aren't important):
+
+> 1. We want to introduce \gamma as [a constant](https://en.wikipedia.org/wiki/Euler%E2%80%93Mascheroni_constant), like \pi or \tau.
+> 2. We want to make \sigma() an alias to stddev().
+> 3. We want to give \phi special semantics because of spherical functions, the same way \theta is special because of polar functions.
+
+> When we make an identifier into a constant, function name, or otherwise "special" value, it becomes illegal to use in most other ways, e.g., as the target of an assignment. So if we were to release all of those features tomorrow, any graphs that currently have expressions like \gamma=4 or y=2+\sigma or \phi=1 would suddenly be broken.
+
+> So in that sense the "unsupported" Greek letters in Desmos are a little like "reserved words" in other programming languages: they don't do anything special right now, but they might later, so they're not "allowed." I put "allowed" in quotes, because it's obviously still technically possible to hack other symbols into expressions (I wish we had made that fully an error ten years ago), and people do it, which means we're probably going to have to untangle that headache at some point if any of the scenarios above (or similar) come to pass. And honestly, we work really hard not to break existing graphs, even if they rely on undocumented or unintended behavior, but [sometimes it's inevitable](https://www.reddit.com/r/desmos/comments/mir9at/recent_performance_improvements_in_desmos/gt6sz5g/?context=3).
+
+Be aware of the possibility of breaking changes introduced by Desmos when creating big graphs that you would want to work far into the future.
+
 ## Desmos defaults
 
 These are the shortcuts enabled by default in the graphing calculator without any extensions.
