@@ -1,6 +1,6 @@
-<img src="https://user-images.githubusercontent.com/82351204/181130949-153384e7-4ea4-4c3b-a9c4-604e91c48887.gif" width="300" align="right" />
-
 # Getting Started
+
+<img src="https://user-images.githubusercontent.com/82351204/181130949-153384e7-4ea4-4c3b-a9c4-604e91c48887.gif" width="300" align="right" />
 
 First, make sure that you've downloaded Desmos Unlocked for your browser of choice. Desmos Unlocked can be installed from the web stores for  [Firefox](https://addons.mozilla.org/en-US/firefox/addon/desmos-unlocked/), [Chrome](https://chrome.google.com/webstore/detail/desmos-unlocked/mgkcmbkophlnagckoodcmaeofginaokm), [Edge]( https://microsoftedge.microsoft.com/addons/detail/desmos-unlocked/lojelmbmlhfakfgnngkmmfhjbianabgh), and [Opera](https://addons.opera.com/en/extensions/details/desmos-unlocked/). All Chromium browsers (Edge, Opera, Brave, Vivaldi, etc.) should be able to download the extension from the Chrome web store. Safari is not supported.
 
