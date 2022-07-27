@@ -2,7 +2,9 @@
 
 
 # Getting Started
-All user preferences are managed through Desmos Unlocked's popup UI. To access this popup in you browser, click on the Desmos Unlocked icon located to the right of the URL bar. In Firefox, the icon should appear automatically. In Chromium browsers, you may need to pin the extension first.
+First, make sure that you've downloaded Desmos Unlocked for your browser of choice. Desmos Unlocked can be installed from the web stores for  [Firefox](https://addons.mozilla.org/en-US/firefox/addon/desmos-unlocked/), [Chrome](https://chrome.google.com/webstore/detail/desmos-unlocked/mgkcmbkophlnagckoodcmaeofginaokm), [Edge]( https://microsoftedge.microsoft.com/addons/detail/desmos-unlocked/lojelmbmlhfakfgnngkmmfhjbianabgh), and [Opera](https://addons.opera.com/en/extensions/details/desmos-unlocked/). All Chromium browsers (Edge, Opera, Brave, Vivaldi, etc.) should be able to download the extension from the Chrome web store. Safari is not supported.
+
+All user preferences are managed through the extension's popup UI. To access this popup in you browser, click on the Desmos Unlocked icon located to the right of the URL bar. In Firefox, the icon should appear automatically. In Chromium browsers, you may need to pin the extension first.
 
 Changes to preferences made in the popup window are reflected automatically in the graphing calculator. You do not need to refresh the page after changes a preference. You can also update these preferences anywhere; you don't have to navigate to the Desmos graphing calculator before making changes. The one exception is the "Enable extended shortcuts" setting, which requires a reload after toggling for the change to take effect in the calculator. If you forget this step, then you may notice that Desmos fails to render the symbol for a shortcut you've typed.
 
