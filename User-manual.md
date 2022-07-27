@@ -53,6 +53,8 @@ Almost all the advanced shortcuts become treated as variables, including `dot`, 
 
 If the extended shortcuts feature is enabled, the MathQuill formula editor is overridden whenever the calculator first loads. These preload modifications to MathQuill add hundreds of new shortcuts available for use in the graphing calculator. Many shortcuts are aliases for the same symbol. For example, `notin`, `cong`, `equiv`, `oplus`, and `otimes` all map to the symbol `≡`. Since many shortcuts collide with other shortcuts and function names (e.g. `isin` and `sin`, `psi` and `epsilon`, etc.), you may consider using a different alias for a symbol if another is giving you trouble.
 
+You can enable one of these shortcuts by typing it into the textbox. The text must be a space-delimited list of only letters, where each word is a shortcut you want enabled. Make sure to press the `set` button after updating the text in order for your changes to take effect.
+
 <details><summary>List of extended shortcuts</summary>
 
 ```
