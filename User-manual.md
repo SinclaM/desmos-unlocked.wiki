@@ -77,6 +77,14 @@ Many of these shortcuts may have unexpected behavior, more so even than the adva
 
 ## Breakout characters
 
+Breakout characters are characters which will take the cursor out of a superscript. By default, Desmos registers `+`, `-`, `=`, `<`, `>`, and `*` as breakout characters. This can lead to the potentially frustrating behavior of typing e <sup>x</sup> + 1 when you intended to write e <sup>x + 1</sup>. You can modify the breakout characters by editing the textbox. 
+
+⚠️ Be careful, if you include spaces in the textbox, the space character will be registered as a breakout character.
+
 ## Auto-parenthesize functions
 
+When enabled, this options makes Desmos auto-parenthesize all functions, like `ln`, `sin`, `tan`, etc.
+
 ## Enable shortcuts in subscripts
+
+Shortcut substitution in subscripts is disabled by default. This option allows you to make MathQuill accept shortcuts while the cursor is in a subscript.
