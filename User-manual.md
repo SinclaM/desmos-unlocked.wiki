@@ -6,7 +6,11 @@ All user preferences are managed through Desmos Unlocked's popup UI. To access t
 
 Changes to preferences made in the popup window are reflected automatically in the graphing calculator. You do not need to refresh the page after changes a preference. You can also update these preferences anywhere; you don't have to navigate to the Desmos graphing calculator before making changes. The one exception is the "Enable extended shortcuts" setting, which requires a reload after toggling for the change to take effect in the calculator. If you forget this step, then you may notice that Desmos fails to render the symbol for a shortcut you've typed.
 
+<br />
+
 # Symbols Shortcuts
+
+Desmos Unlocked allows you to use many more mathematical shortcuts for symbols in the graphing calculator than the Desmos defaults. You may already be familiar with shortcuts like `pi`, `phi`, and `int`, which produce `π`, `φ`, and `∫`, respectively by default in the graphing calculator. Desmos treats `π` as a constant, `φ` as a variable, and `∫` as the start of an integral expression. In a similar way, Desmos Unlocked to type things like `gamma` and `to`, and have them substituted into `γ` and `→`. `γ` is treated as a variable, and `→` is recognized as a special symbol used with tickers. Most of the shortcuts provided by this extension produce symbols that are treated as variables, though some are treated as parts of special expressions.
 
 ## Desmos defaults
 
