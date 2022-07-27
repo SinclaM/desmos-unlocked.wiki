@@ -11,6 +11,11 @@ Changes to preferences made in the popup window are reflected automatically in t
 Desmos Unlocked allows you to use many more mathematical shortcuts for symbols in the graphing calculator than the Desmos defaults. You may already be familiar with shortcuts like `pi`, `phi`, and `int`, which produce `π`, `φ`, and `∫`, respectively by default in the graphing calculator. Desmos treats `π` as a constant, `φ` as a variable, and `∫` as the start of an integral expression. In a similar way, Desmos Unlocked to type things like `gamma` and `to`, and have them substituted into `γ` and `→`. `γ` is treated as a variable, and `→` is recognized as a special symbol used with tickers. Most of the shortcuts provided by this extension produce symbols that are treated as variables, though some are treated as parts of special expressions.
 
 Shortcut substitution is done through the [MathQuill](https://github.com/desmosinc/mathquill) formula editor, which replaces supported LaTeX  commands (excluding the leading backslash) with nicely rendered symbols.
+
+<p align="center">
+    <img src="https://user-images.githubusercontent.com/82351204/181140961-ea0c3008-8710-40ba-ba36-6fce2094a1db.gif" />
+</p>
+
 ## Desmos defaults
 
 These are the shortcuts enabled by default in the graphing calculator without any extensions.
